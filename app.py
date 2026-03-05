@@ -5,11 +5,21 @@ import joblib
 import pandas as pd
 import numpy as np
 import uvicorn
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="🧠 Depression Diagnosis API", 
     description="Professional Screening API using the ML model.",
     version="1.1.0"
+)
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods
+    allow_headers=["*"],  # Allows all headers
 )
 
 try:

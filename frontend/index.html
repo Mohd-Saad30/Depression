@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depression Diagnosis Tool</title>
+    <link rel="icon" href="🧠">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Depression Diagnosis Assistant</h1>
+        <hr>
+        <p>Please fill out the assessment below. This tool uses the champion ML model to provide screening support.</p>
+
+        <form id="diagnosisForm">
+            <div class="form-columns">
+                <div class="column">
+                    <label for="mood">Mood Score</label>
+                    <select id="mood" name="mood_score" required>
+                        <option value="">Select</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+
+                    <label for="pleasure">Feeling Pleasure?</label>
+                    <select id="pleasure" name="pleasure" required>
+                        <option value="">Select</option>
+                        <option value="No">No</option>
+                        <option value="Maybe">Maybe</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+
+                    <label for="health">Body Health</label>
+                    <select id="health" name="body_health" required>
+                        <option value="">Select</option>
+                        <option value="Poor">Poor</option>
+                        <option value="Average">Average</option>
+                        <option value="Good">Good</option>
+                    </select>
+
+                    <label for="hopelessness">Feeling Hopeless?</label>
+                    <select id="hopelessness" name="hopelessness" required>
+                        <option value="">Select</option>
+                        <option value="Good Hope">Good Hope</option>
+                        <option value="Moderate Hope">Moderate Hope</option>
+                        <option value="Hopeless">Hopeless</option>
+                    </select>
+                </div>
+
+                <div class="column">
+                    <label for="tiredness">Tiredness Level</label>
+                    <select id="tiredness" name="tiredness" required>
+                        <option value="">Select</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+
+                    <label for="sleep">Sleep Quality/Hours</label>
+                    <select id="sleep" name="sleep_hours" required>
+                        <option value="">Select</option>
+                        <option value="Poor">Poor</option>
+                        <option value="Average">Average</option>
+                        <option value="Good">Good</option>
+                    </select>
+
+                    <label for="appetite">Appetite Change?</label>
+                    <select id="appetite" name="appetite_change" required>
+                        <option value="">Select</option>
+                        <option value="No">No</option>
+                        <option value="Maybe">Maybe</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit">Analyze Result</button>
+        </form>
+
+        <div id="result" class="hidden">
+            <hr>
+            <div id="diagnosis"></div>
+            <div id="confidence"></div>
+            <progress id="progress" value="0" max="100"></progress>
+            <details id="details">
+                <summary>View Detailed Probabilities</summary>
+                <div id="probabilities"></div>
+            </details>
+        </div>
+
+        <hr>
+        <div class="disclaimer">
+            <p>Disclaimer: This is for educational/research purposes and not a substitute for professional medical advice.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
